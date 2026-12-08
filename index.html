@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benjamin Soria</title>
+  <meta name="description" content="Benjamin Soria: robot learning, off-robot supervision and robot evaluation. MIT EECS, co-founder and CTO of Tangible Robots.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="name" href="./">Benjamin Soria</a>
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#news">News</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#coursework">Coursework</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <div class="bio">
+    <p>I'm the co-founder and CTO of Tangible Robots, a robot foundation model company. A few hours after my final undergraduate exam, I boarded a flight to San Francisco to start it.</p>
+    <p>I earned my S.B. in Electrical Engineering and Computer Science, with a minor in Mechanical Engineering and the NEET certificate in Autonomous Machines, from MIT in 2025. I started in mechanical engineering, pairing mechanics and controls with computer vision and machine learning. After building a fully autonomous robot in my design course, I wanted to know what it would take to move from robots that rely on a known map to ones that handle the messy real world, so I switched to EECS. As an undergraduate, I studied pretrained video prediction models as reward signals in the <a href="https://lis.csail.mit.edu/">Learning and Intelligent Systems Group</a> with Profs. Leslie Pack Kaelbling and Tomás Lozano-Pérez, mentored by <a href="https://skymanaditya1.github.io/">Aditya Agarwal</a>, and built an aquatic test bed for a robotic sea turtle in Prof. Daniela Rus's <a href="https://danielarus.csail.mit.edu/">Distributed Robotics Lab</a>.</p>
+    <p class="interests"><b>Research interests:</b> Rich, diverse datasets at the scale of language and video don't exist for robotics. I'm interested in off-robot supervision: improving robot performance with signals that don't come from robot demonstrations, such as pretrained video models, egocentric human video, and the failures that automated evaluation turns up. I'm also interested in safety guardrails that span the whole robot stack (hardware, software and learned policies), so robots can work safely around people.</p>
+  </div>
+  <div class="photo">
+    <img src="images/headshot.png" alt="Benjamin Soria">
+    <div class="contact">
+      <a href="mailto:bsoria@alum.mit.edu">Email</a>·<a href="https://github.com/Benjamin-So">GitHub</a>·<a href="https://www.linkedin.com/in/benjamin-soria00/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<h2 id="research">Research and projects</h2>
+
+<div class="item">
+  <div class="thumb"><img src="images/lis-language-table.jpg" alt="Language-Table task with an expert demonstration and predicted frames"></div>
+  <div class="body">
+    <div class="title">Video Prediction Models as Reward Signals for RL</div>
+    <div class="authors"><b>Benjamin Soria</b>, mentored by Aditya Agarwal; advised by Leslie Pack Kaelbling and Tomás Lozano-Pérez</div>
+    <div class="venue">MIT CSAIL Learning and Intelligent Systems Group, May – Dec 2024</div>
+    <div class="links"><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/soria-2024-video-prediction-rewards-slides.pdf">Slides</a><a href="https://github.com/Benjamin-So/diffusion-language">Code</a></div>
+    <p>Can a pretrained video prediction model stand in for a hand-written reward? I reproduced Diffusion Reward on MetaWorld and Adroit, then extended it to Google's Language-Table, collecting 90 expert demonstrations across 7 text-defined tasks and training the VQ-GAN, video model and RL policy. A PCA of encoded frames explained the near-zero success: frames cluster by task only when distinctive objects cue the task. I then benchmarked 6 text-and-image-to-video models on robot scenes.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb"><img src="images/controlnet-pca.jpg" alt="ControlNet outputs for PCA-reduced datasets compared with the baseline"></div>
+  <div class="body">
+    <div class="title">Modifying Datasets for ControlNets Using PCA</div>
+    <div class="authors"><b>Benjamin Soria</b>, Mahdi Abdallah</div>
+    <div class="venue">MIT 6.8301 Advances in Computer Vision, Spring 2024</div>
+    <div class="links"><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/soria-abdallah-2024-controlnet-pca.pdf">Paper</a></div>
+    <p>Can a small, compressed dataset stand in for a large one? We compressed 1K, 5K and 10K conditioning images to 20 principal components and compared the ControlNets trained on them with one trained on 49.5K unprocessed images. The 1K model had the best FID (71 vs. 101 for the baseline) and SSIM. I trained and evaluated the 1K and baseline models.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb"><img src="images/racecar.jpg" alt="RSS autonomous racecar"></div>
+  <div class="body">
+    <div class="title">Autonomous Racecar</div>
+    <div class="authors">Alazar Lemma, <b>Benjamin Soria</b>, Caden Moore, Henry Heiberger, Vittal Thirumalai</div>
+    <div class="venue">MIT 6.4200 Robotics: Science and Systems, Spring 2023 · Control and motion-planning lead</div>
+    <div class="links"><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/rss-2023-lab3-wall-following-report.pdf">Wall following</a><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/rss-2023-lab5-localization-report.pdf">Localization</a><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/rss-2023-lab6-path-planning-report.pdf">Path planning</a><a href="https://docs.google.com/presentation/d/1r2gFwLRc3xfAetviI-AXy2fbz5Os1iJwkkkNg9rWM4I/present">Final challenge</a><a href="https://github.com/Benjamin-So/localization">Code</a></div>
+    <p>A full ROS autonomy stack on a 1/10-scale car. I wrote the team's wall-following controller (lidar outlier rejection, linear-regression wall fit, PID) and its pure-pursuit controllers for parking and trajectory following, and led the experimental evaluation of our Monte Carlo localization. The car combined these with A* and RRT* planners to race 200 m and navigate a mini-city.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb"><img src="images/overtones-poster.jpg" alt="Presenting the overtones poster"></div>
+  <div class="body">
+    <div class="title">Changing Overtone Structures in Resonant Tines</div>
+    <div class="authors"><b>Benjamin Soria</b></div>
+    <div class="venue">MIT 2.671 Measurement and Instrumentation, Spring 2023 · Poster at the 2.671 Symposium</div>
+    <div class="links"><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/soria-2023-overtones-resonant-tines.pdf">Paper</a><a href="https://github.com/Benjamin-So/Benjamin-So/blob/main/papers/soria-2023-overtones-poster.pdf">Poster</a></div>
+    <p>Music-box makers tune tines by shortening them and adding mass to the tip. With a force sensor, a microphone and FFT analysis, I showed that a loaded tine keeps its overtone frequencies but not their relative intensities, so its timbre changes.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb"><img src="images/ronnie-gripper.gif" alt="Force-sensing rack-and-pinion gripper closing"></div>
+  <div class="body">
+    <div class="title">Ronnie, a Fully Autonomous Competition Robot</div>
+    <div class="authors"><b>Benjamin Soria</b></div>
+    <div class="venue">MIT 2.S007 Design and Manufacturing I (NEET Autonomous Machines), Spring 2022</div>
+    <div class="award">🏆 Autonomous Complexity Prize</div>
+    <p>The competition didn't require autonomy, but I built a fully autonomous robot anyway: PID line following on dual light sensors, wheel-encoder and IMU odometry, and a 3D-printed rack-and-pinion gripper that stops closing when its force sensors detect a firm grasp.</p>
+  </div>
+</div>
+
+<p class="other"><b>Other work:</b> an <a href="https://github.com/Benjamin-So/turtle-experiment">aquatic test bed</a> for benchmarking control on a robotic sea turtle (MIT Distributed Robotics Lab, 2023–24) · multi-stop routing for a package-delivery mobile robot (Lockheed Martin, 2022) · a MATLAB optimization of squat biomechanics (MIT 2.086, 2022).</p>
+
+<h2 id="news">News</h2>
+<ul class="news">
+  <li><span class="date">May '25</span> Inducted into MIT Eta Kappa Nu (HKN), the EECS honor society.</li>
+  <li><span class="date">Mar '25</span> Awarded the Jack Kent Cooke Graduate Scholarship (up to $150,000 for graduate study).</li>
+  <li><span class="date">Feb '25</span> Graduated from MIT with an S.B. in EECS.</li>
+  <li><span class="date">Feb '25</span> Tangible accepted to the Y Combinator Spring 2025 batch (declined).</li>
+  <li><span class="date">Jan '25</span> Tangible selected for Founders, Inc. Cold Start: 1 of 4 teams funded from hundreds of applicants.</li>
+  <li><span class="date">Dec '24</span> Co-founded Tangible Robots.</li>
+  <li><span class="date">Sep '24</span> Hispanic Scholarship Fund STEM Summit Scholar.</li>
+  <li><span class="date">May '22</span> Won the Autonomous Complexity Prize in MIT 2.S007.</li>
+  <li><span class="date">May '20</span> Named a Gates Scholar, Jack Kent Cooke College Scholar and QuestBridge College Match Scholar.</li>
+</ul>
+
+<h2 id="teaching">Teaching and outreach</h2>
+<ul class="plain">
+  <li>Technical mentor, Tangible Robots, 2025 – present</li>
+  <li>Teen counselor, Camp Kesem MIT, 2022 – 2024</li>
+  <li>Assistant instructor, MIT Global Teaching Labs: Robotics and 3D Design. Barcelona, January 2023</li>
+  <li>Engineering design TA, MITES Saturdays. Cambridge, MA, fall 2022</li>
+  <li>Project mentor, Women's Technology Program. Cambridge, MA, summer 2022</li>
+  <li>Online facilitator, MITES Semester, summer – fall 2021</li>
+</ul>
+
+<h2 id="coursework">Selected coursework</h2>
+<table class="courses">
+  <tr><td>Robotics and autonomy</td><td>6.4200 Robotics: Science and Systems · 6.4130 Principles of Autonomy and Decision Making (U/G) · 16.84 Advanced Autonomous Robotic Systems · 6.8301 Advances in Computer Vision (U/G)</td></tr>
+  <tr><td>Machine learning and inference</td><td>6.7810 Algorithms for Inference (G) · 6.036 Introduction to Machine Learning</td></tr>
+  <tr><td>Math</td><td>18.06 Linear Algebra · 18.600 Probability and Random Variables · 6.1200 Mathematics for Computer Science · 18.03 Differential Equations</td></tr>
+  <tr><td>Computer science</td><td>6.1210 Introduction to Algorithms · 6.1020 Software Construction</td></tr>
+  <tr><td>Control and dynamics</td><td>2.14 Analysis and Design of Feedback Control Systems (U/G) · 2.004 Dynamics and Control II · 6.2000 Electrical Circuits: Modeling and Design of Physical Systems</td></tr>
+</table>
+<p class="note">(G) graduate subject · (U/G) undergraduate listing of a subject taught jointly with its graduate version</p>
+
+<footer>© 2026 Benjamin Soria</footer>
+
+</div>
+</body>
+</html>
